@@ -111,6 +111,21 @@ See [nd-arrow-py/README.md](nd-arrow-py/README.md) for details.
 |---|---|
 | `parallel` | Runs large kernels with rayon. |
 | `ndarray` | Adds `ndarray` conversion. |
+| `arrow-56` to `arrow-59` | Selects the major version of the `arrow` crate. The default is `arrow-58`. |
+| `ipc` | Enables the `ipc` feature of the selected `arrow` crate. |
+
+### Arrow version
+
+Use the same `arrow` major version in your crate and in `nd-arrow-array`.
+Disable the default features, then enable one arrow feature:
+
+```toml
+arrow = "57"
+nd-arrow-array = { version = "0.5", default-features = false, features = ["arrow-57"] }
+```
+
+If more than one arrow feature is on, the highest version wins.
+The crate re-exports the selected version as `nd_arrow_array::arrow`.
 
 See [FORMAT.md](FORMAT.md) for the format specification, and the crate
 documentation for the full API.

@@ -419,7 +419,7 @@ impl NdColumnBuilder {
             rows.iter()
                 .map(|r| r.as_ref().map_or(0, NdArrowArray::rank)),
         )?;
-        let total_rank = *rank_offsets.last().unwrap() as usize;
+        let total_rank = rank_offsets[rank_offsets.len() - 1] as usize;
         let mut names = StringBuilder::with_capacity(total_rank, total_rank * 8);
         let mut sizes = UInt32Builder::with_capacity(total_rank);
         for dim in present.iter().flat_map(|a| a.dims().iter()) {

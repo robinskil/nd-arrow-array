@@ -167,7 +167,9 @@ impl Gather {
         let outer = &self.axes[..self.axes.len() - 1];
         let first = self.base + self.axes.last().unwrap().offsets[0];
         for_each_position(outer, |start| {
-            out.extend(0, start + first, start + first + run)
+            // Arrow 56 to 58 have no `try_extend`.
+            #[allow(deprecated)]
+            out.extend(0, start + first, start + first + run);
         });
         make_array(out.freeze())
     }

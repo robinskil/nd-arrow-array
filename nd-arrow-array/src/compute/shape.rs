@@ -501,6 +501,8 @@ pub fn concat(arrays: &[&NdArrowArray], dim: &str) -> Result<NdArrowArray> {
     for o in 0..outer {
         for (i, array) in aligned.iter().enumerate() {
             let block = array.dims().as_slice()[axis].size() * inner;
+            // Arrow 56 to 58 have no `try_extend`.
+            #[allow(deprecated)]
             out.extend(i, o * block, (o + 1) * block);
         }
     }

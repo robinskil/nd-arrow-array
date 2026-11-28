@@ -14,8 +14,14 @@ categories = ["data-structures", "science", "encoding"]
 all-features = true
 
 [dependencies]
-arrow = { version = "58.4", default-features = false }
-arrow-schema = "58.4"
+arrow-56 = { package = "arrow", version = "56", default-features = false, optional = true }
+arrow-schema-56 = { package = "arrow-schema", version = "56", optional = true }
+arrow-57 = { package = "arrow", version = "57", default-features = false, optional = true }
+arrow-schema-57 = { package = "arrow-schema", version = "57", optional = true }
+arrow-58 = { package = "arrow", version = "58.4", default-features = false, optional = true }
+arrow-schema-58 = { package = "arrow-schema", version = "58.4", optional = true }
+arrow-59 = { package = "arrow", version = "59", default-features = false, optional = true }
+arrow-schema-59 = { package = "arrow-schema", version = "59", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
@@ -23,13 +29,31 @@ rayon = { version = "1.10", optional = true }
 ndarray = { version = "0.17", optional = true }
 
 [features]
+default = ["arrow-58"]
+arrow-56 = ["dep:arrow-56", "dep:arrow-schema-56"]
+arrow-57 = ["dep:arrow-57", "dep:arrow-schema-57"]
+arrow-58 = ["dep:arrow-58", "dep:arrow-schema-58"]
+arrow-59 = ["dep:arrow-59", "dep:arrow-schema-59"]
+ipc = [
+    "arrow-56?/ipc",
+    "arrow-57?/ipc",
+    "arrow-58?/ipc",
+    "arrow-59?/ipc",
+]
 parallel = ["dep:rayon"]
 ndarray = ["dep:ndarray"]
 
 [dev-dependencies]
-arrow = { version = "58.4", default-features = false, features = ["ipc"] }
 criterion = "0.5"
 proptest = "1"
+
+[[test]]
+name = "ipc"
+required-features = ["ipc"]
+
+[[test]]
+name = "python_fixture"
+required-features = ["ipc"]
 
 [[bench]]
 name = "kernels"

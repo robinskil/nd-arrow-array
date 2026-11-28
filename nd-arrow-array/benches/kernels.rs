@@ -1,8 +1,8 @@
 use std::hint::black_box;
 use std::sync::Arc;
 
-use arrow::array::Float64Array;
 use criterion::{Criterion, criterion_group, criterion_main};
+use nd_arrow_array::arrow::array::Float64Array;
 use nd_arrow_array::compute::{self, Selector, Slice};
 use nd_arrow_array::{Dimensions, NdArrowArray};
 

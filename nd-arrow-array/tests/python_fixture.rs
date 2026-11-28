@@ -4,10 +4,10 @@
 use std::fs::File;
 use std::path::Path;
 
-use arrow::array::{Array, AsArray};
-use arrow::datatypes::{DataType, Float32Type, Float64Type, Int32Type, TimeUnit};
-use arrow::ipc::reader::FileReader;
 use nd_arrow_array::NdRecordBatch;
+use nd_arrow_array::arrow::array::{Array, AsArray};
+use nd_arrow_array::arrow::datatypes::{DataType, Float32Type, Float64Type, Int32Type, TimeUnit};
+use nd_arrow_array::arrow::ipc::reader::FileReader;
 
 #[test]
 fn reads_python_fixture() {

@@ -174,10 +174,7 @@ pub fn encode_batches(batches: &[NdRecordBatch]) -> Result<RecordBatch> {
     let mut columns: Vec<ArrayRef> = Vec::with_capacity(schema.fields().len());
     for (index, logical) in schema.fields().iter().enumerate() {
         let column = NdColumn::try_from_arrays(batches.iter().map(|b| b.column(index)))?;
-        fields.push(with_base_metadata(
-            column.to_field(logical.name()),
-            logical.metadata(),
-        ));
+        fields.push(with_base_metadata(column.to_field(logical.name()), logical));
         columns.push(column.into_array_ref());
     }
 

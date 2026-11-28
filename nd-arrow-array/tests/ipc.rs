@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
-use arrow::array::{Float32Array, Int64Array, StringArray};
-use arrow::datatypes::{DataType, Field, Schema};
-use arrow::ipc::reader::StreamReader;
-use arrow::ipc::writer::StreamWriter;
-use arrow::record_batch::RecordBatch;
+use nd_arrow_array::arrow::array::{Float32Array, Int64Array, StringArray};
+use nd_arrow_array::arrow::datatypes::{DataType, Field, Schema};
+use nd_arrow_array::arrow::ipc::reader::StreamReader;
+use nd_arrow_array::arrow::ipc::writer::StreamWriter;
+use nd_arrow_array::arrow::record_batch::RecordBatch;
 use nd_arrow_array::extension::{is_global_attributes_field, is_nd_field};
 use nd_arrow_array::{
     Attributes, Dimensions, NdArrayType, NdArrowArray, NdColumn, NdRecordBatch, encode_batches,
