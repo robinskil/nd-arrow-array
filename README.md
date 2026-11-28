@@ -70,6 +70,9 @@ println!("{north}");
 
 Run it with `cargo run --example basic`.
 
+The crate re-exports its `arrow` version. Import from `nd_arrow_array::arrow`
+to use it without a separate `arrow` dependency.
+
 ## Python
 
 The `nd-arrow-py` directory holds the Python package `nd-arrow-array`
