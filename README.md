@@ -121,7 +121,7 @@ Disable the default features, then enable one arrow feature:
 
 ```toml
 arrow = "57"
-nd-arrow-array = { version = "0.5", default-features = false, features = ["arrow-57"] }
+nd-arrow-array = { version = "0.6", default-features = false, features = ["arrow-57"] }
 ```
 
 If more than one arrow feature is on, the highest version wins.

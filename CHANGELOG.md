@@ -11,6 +11,8 @@ Keep the heading format `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-28
+
 ### Added
 
 - Features `arrow-56` to `arrow-59` select the major version of the `arrow` crate.
@@ -38,5 +40,6 @@ First release on crates.io and PyPI. This version replaces the old API completel
 - Python conversion to and from NumPy, pyarrow and xarray. cftime dates
   become timestamps in the standard calendar.
 
-[Unreleased]: https://github.com/robinskil/nd-arrow-array/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/robinskil/nd-arrow-array/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/robinskil/nd-arrow-array/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/robinskil/nd-arrow-array/releases/tag/v0.5.0

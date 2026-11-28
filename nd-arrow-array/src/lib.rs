@@ -23,7 +23,7 @@
 //!
 //! ```toml
 //! arrow = "57"
-//! nd-arrow-array = { version = "0.5", default-features = false, features = ["arrow-57"] }
+//! nd-arrow-array = { version = "0.6", default-features = false, features = ["arrow-57"] }
 //! ```
 //!
 //! The feature `ipc` enables the `ipc` feature of the selected `arrow` crate.
