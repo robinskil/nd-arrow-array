@@ -3,9 +3,9 @@
 
 use std::sync::Arc;
 
-use arrow::array::{Array, AsArray, Float64Array};
-use arrow::compute::cast;
-use arrow::datatypes::{DataType, Float64Type};
+use nd_arrow_array::arrow::array::{Array, AsArray, Float64Array};
+use nd_arrow_array::arrow::compute::cast;
+use nd_arrow_array::arrow::datatypes::{DataType, Float64Type};
 use nd_arrow_array::compute::{self, SearchSide};
 use nd_arrow_array::{Dimensions, NdArrowArray};
 use serde_json::Value;

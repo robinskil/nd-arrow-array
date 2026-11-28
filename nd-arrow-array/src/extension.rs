@@ -326,7 +326,7 @@ pub fn is_nd_field(field: &Field) -> bool {
 pub fn encoded_field(logical: &Field) -> Field {
     let field = NdArrayType::new(logical.data_type().clone(), Fields::empty())
         .to_field(logical.name(), true);
-    with_base_metadata(field, logical.metadata())
+    with_base_metadata(field, logical)
 }
 
 /// The logical field of an nd field: the element type of the values,
@@ -363,9 +363,9 @@ pub fn logical_schema(encoded: &Schema) -> Result<Schema> {
     ))
 }
 
-/// `field` with `base` metadata added under its own (extension) keys.
-pub(crate) fn with_base_metadata(field: Field, base: &HashMap<String, String>) -> Field {
-    let mut metadata = base.clone();
+/// `field` with the metadata of `base` added under its own (extension) keys.
+pub(crate) fn with_base_metadata(field: Field, base: &Field) -> Field {
+    let mut metadata = base.metadata().clone();
     metadata.extend(field.metadata().clone());
     field.with_metadata(metadata)
 }

@@ -186,6 +186,8 @@ pub fn to_fixed_shape_tensor(column: &NdColumn, name: &str) -> Result<(Field, Fi
     let offsets = values.value_offsets();
     let mut out = MutableArrayData::new(vec![&data], true, column.len() * size);
     for row in 0..column.len() {
+        // Arrow 56 to 58 have no `try_extend`.
+        #[allow(deprecated)]
         if column.is_null(row) {
             out.extend_nulls(size);
         } else {
@@ -255,7 +257,7 @@ fn from_variable_shape_tensor(storage: &StructArray, metadata: TensorMetadata) -
             builder.append_null();
             continue;
         }
-        let base = shape.value_offset(row) as usize;
+        let base = row * shape.value_length() as usize;
         let dims = Dimensions::try_new(
             names
                 .iter()

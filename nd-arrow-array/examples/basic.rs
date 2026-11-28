@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use arrow::array::Float64Array;
+use nd_arrow_array::arrow::array::Float64Array;
 use nd_arrow_array::compute::{Selector, Slice};
 use nd_arrow_array::{Attributes, Dimensions, NdArrowArray};
 

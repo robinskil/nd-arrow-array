@@ -11,6 +11,13 @@ Keep the heading format `## [x.y.z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added
+
+- Features `arrow-56` to `arrow-59` select the major version of the `arrow` crate.
+  The default is `arrow-58`. The highest enabled version wins.
+- The crate re-exports the selected `arrow` crate as `nd_arrow_array::arrow`.
+- Feature `ipc` enables the `ipc` feature of the selected `arrow` crate.
+
 ## [0.5.0] - 2026-11-05
 
 First release on crates.io and PyPI. This version replaces the old API completely.

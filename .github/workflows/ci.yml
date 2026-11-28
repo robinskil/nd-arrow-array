@@ -37,6 +37,26 @@ jobs:
       - name: Check that the crate packages
         run: cargo package
 
+  arrow-versions:
+    strategy:
+      fail-fast: false
+      matrix:
+        arrow: [56, 57, 58, 59]
+    runs-on: ubuntu-latest
+    env:
+      FEATURES: arrow-${{ matrix.arrow }},parallel,ndarray,ipc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: nd-arrow-array
+          key: arrow-${{ matrix.arrow }}
+      - run: cargo clippy --all-targets --no-default-features --features "$FEATURES" -- -D warnings
+      - run: cargo test --no-default-features --features "$FEATURES"
+
   test-platforms:
     strategy:
       fail-fast: false
@@ -140,4 +160,4 @@ jobs:
         run: .venv/bin/mypy --strict --warn-unused-ignores tests/typing
       - name: Read the Python fixture in Rust
         working-directory: nd-arrow-array
-        run: cargo test --test python_fixture
+        run: cargo test --features ipc --test python_fixture

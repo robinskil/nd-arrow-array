@@ -15,12 +15,25 @@
 //! Features: `parallel` runs large gathers and reductions with rayon;
 //! `ndarray` adds conversion to and from `ndarray::ArrayD`.
 //!
+//! # Arrow version
+//!
+//! The features `arrow-56` to `arrow-59` select the major version of the
+//! `arrow` crate. The default is `arrow-58`. The highest enabled version
+//! wins. The crate re-exports the selected version as [`arrow`].
+//!
+//! ```toml
+//! arrow = "57"
+//! nd-arrow-array = { version = "0.5", default-features = false, features = ["arrow-57"] }
+//! ```
+//!
+//! The feature `ipc` enables the `ipc` feature of the selected `arrow` crate.
+//!
 //! # Example
 //!
 //! ```
 //! use std::sync::Arc;
 //!
-//! use arrow::array::Float64Array;
+//! use nd_arrow_array::arrow::array::Float64Array;
 //! use nd_arrow_array::compute::{Selector, Slice};
 //! use nd_arrow_array::{Attributes, Dimensions, NdArrowArray, NdColumn};
 //!
@@ -45,6 +58,47 @@
 //! ```
 
 #![warn(missing_docs)]
+
+#[cfg(not(any(
+    feature = "arrow-56",
+    feature = "arrow-57",
+    feature = "arrow-58",
+    feature = "arrow-59"
+)))]
+compile_error!("enable one arrow version feature: `arrow-56` to `arrow-59`");
+
+#[cfg(all(
+    feature = "arrow-56",
+    not(any(feature = "arrow-57", feature = "arrow-58", feature = "arrow-59"))
+))]
+/// The selected version of the `arrow` crate.
+pub extern crate arrow_56 as arrow;
+#[cfg(all(
+    feature = "arrow-57",
+    not(any(feature = "arrow-58", feature = "arrow-59"))
+))]
+/// The selected version of the `arrow` crate.
+pub extern crate arrow_57 as arrow;
+#[cfg(all(feature = "arrow-58", not(feature = "arrow-59")))]
+/// The selected version of the `arrow` crate.
+pub extern crate arrow_58 as arrow;
+#[cfg(feature = "arrow-59")]
+/// The selected version of the `arrow` crate.
+pub extern crate arrow_59 as arrow;
+#[cfg(all(
+    feature = "arrow-56",
+    not(any(feature = "arrow-57", feature = "arrow-58", feature = "arrow-59"))
+))]
+extern crate arrow_schema_56 as arrow_schema;
+#[cfg(all(
+    feature = "arrow-57",
+    not(any(feature = "arrow-58", feature = "arrow-59"))
+))]
+extern crate arrow_schema_57 as arrow_schema;
+#[cfg(all(feature = "arrow-58", not(feature = "arrow-59")))]
+extern crate arrow_schema_58 as arrow_schema;
+#[cfg(feature = "arrow-59")]
+extern crate arrow_schema_59 as arrow_schema;
 
 pub mod array;
 pub mod attributes;
